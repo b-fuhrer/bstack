@@ -1,0 +1,6 @@
+interface:
+  display_name: "State Machines"
+  short_description: "Model lifecycles as explicit states and transitions"
+
+policy:
+  allow_implicit_invocation: true
