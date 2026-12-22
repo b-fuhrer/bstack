@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tutor"
+  short_description: "Learn a topic by being questioned and quizzed"
+
+policy:
+  allow_implicit_invocation: true

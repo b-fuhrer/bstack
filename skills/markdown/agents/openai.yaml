@@ -1,0 +1,6 @@
+interface:
+  display_name: "Markdown"
+  short_description: "Format scannable Markdown notes and files"
+
+policy:
+  allow_implicit_invocation: true

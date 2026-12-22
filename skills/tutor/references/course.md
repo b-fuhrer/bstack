@@ -1,0 +1,3 @@
+- **Map from the syllabus:** Build subskills from the syllabus, lecture slides or past exams the user provides; ask for them if missing.
+- **Exam form:** Practice in the exam's format and time pressure once a subskill reaches level 3.
+- **Deadline:** Ask for the exam date and schedule spaced review backwards from it, weakest subskills first.

@@ -1,0 +1,5 @@
+- **Read it first:** Read the whole artifact before asking anything.
+- **Map from the real system:** Derive subskills from its actual parts (modules, tables, sections, formulas, data flows and design decisions), not from general knowledge.
+- **Concrete questions:** Tie every question to a specific place: "What happens to X when Y is deleted?", "Why this index?", "Which path runs on Z?".
+- **Not a model answer:** The artifact may be wrong, especially generated code. Regularly ask what looks questionable or inconsistent.
+- **Target:** Usually level 3–4; the final assessment is optional.

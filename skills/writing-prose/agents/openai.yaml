@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writing Prose"
+  short_description: "Write direct prose without AI tells"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+- **Judge reasoning:** Grade the argument and its evidence, not agreement with a conclusion.
+- **Both sides:** Have the user state the strongest version of a view they reject before criticizing it.
+- **Sources:** Ask what evidence would change their mind, and distinguish primary sources from interpretations.
+- **Level 5:** The user defends a position against its strongest objection.
