@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bstack",
+  "description": "My curated set of agent skills for programming and everything else I do with agents.",
+  "author": {
+    "name": "b-fuhrer",
+    "url": "https://github.com/b-fuhrer"
+  },
+  "repository": "https://github.com/b-fuhrer/bstack",
+  "license": "MIT"
+}
