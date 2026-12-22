@@ -1,0 +1,6 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Resume paused work from its real current state"
+
+policy:
+  allow_implicit_invocation: true

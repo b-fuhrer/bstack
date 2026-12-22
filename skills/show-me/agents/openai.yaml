@@ -1,0 +1,6 @@
+interface:
+  display_name: "Show Me"
+  short_description: "Explain a structure or change with an inline visual"
+
+policy:
+  allow_implicit_invocation: true

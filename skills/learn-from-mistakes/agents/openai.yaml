@@ -1,0 +1,6 @@
+interface:
+  display_name: "Learn from Mistakes"
+  short_description: "Turn recurring mistakes into guardrails"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Verification"
+  short_description: "Build a reusable suite that checks the real result"
+
+policy:
+  allow_implicit_invocation: true

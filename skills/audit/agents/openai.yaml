@@ -1,0 +1,6 @@
+interface:
+  display_name: "Audit"
+  short_description: "Find what to simplify or harden in a grown project"
+
+policy:
+  allow_implicit_invocation: true

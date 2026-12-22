@@ -1,0 +1,6 @@
+interface:
+  display_name: "Domain Glossary"
+  short_description: "Settle conflicting terms in one shared definition"
+
+policy:
+  allow_implicit_invocation: true

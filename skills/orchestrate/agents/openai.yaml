@@ -1,0 +1,6 @@
+interface:
+  display_name: "Orchestrate"
+  short_description: "Coordinate several agents without losing intent"
+
+policy:
+  allow_implicit_invocation: true

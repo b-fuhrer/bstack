@@ -1,0 +1,6 @@
+interface:
+  display_name: "Decisions"
+  short_description: "Record and look up why something was decided"
+
+policy:
+  allow_implicit_invocation: true

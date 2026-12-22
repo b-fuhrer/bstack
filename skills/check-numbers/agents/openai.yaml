@@ -1,0 +1,6 @@
+interface:
+  display_name: "Check Numbers"
+  short_description: "Test numbers, benchmarks and claims before trusting them"
+
+policy:
+  allow_implicit_invocation: true
