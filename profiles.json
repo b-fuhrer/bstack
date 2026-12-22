@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "stack": "bstack",
+  "profiles": {
+    "core": ["core"],
+    "engineering": ["core", "engineering"],
+    "full": ["core", "engineering", "personal"]
+  },
+  "skills": [
+    {
+      "name": "working-principles",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "adversarial-review",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "align-intent",
+      "layer": "core",
+      "invocation": "offer-once"
+    },
+    {
+      "name": "audit",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "catch-up",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "check-numbers",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "decisions",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "domain-glossary",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "html-artifact",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "learn-from-mistakes",
+      "layer": "core",
+      "invocation": "offer-once"
+    },
+    {
+      "name": "orchestrate",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "prototype",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "show-me",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "verification",
+      "layer": "core",
+      "invocation": "offer-once"
+    },
+    {
+      "name": "writing-for-agents",
+      "layer": "core",
+      "invocation": "model"
+    },
+    {
+      "name": "engineering-principles",
+      "layer": "engineering",
+      "invocation": "model"
+    },
+    {
+      "name": "debugging",
+      "layer": "engineering",
+      "invocation": "model"
+    },
+    {
+      "name": "state-machines",
+      "layer": "engineering",
+      "invocation": "model"
+    },
+    {
+      "name": "writing-docs",
+      "layer": "engineering",
+      "invocation": "model"
+    },
+    {
+      "name": "markdown",
+      "layer": "personal",
+      "invocation": "model"
+    },
+    {
+      "name": "writing-prose",
+      "layer": "personal",
+      "invocation": "model"
+    },
+    {
+      "name": "tutor",
+      "layer": "personal",
+      "invocation": "explicit-only"
+    }
+  ]
+}
