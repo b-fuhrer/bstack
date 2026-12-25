@@ -19,27 +19,22 @@ Not sure yet what you need? Ask first:
 The agent checks what you already have, recommends a selection and links it once you approve the plan. `git pull` then updates the skills everywhere.
 
 ### Link them yourself
-Codex, OpenCode and Antigravity read `.agents/skills` in your home folder; Claude Code reads only `.claude/skills`. These commands link every skill into both.
+Two links are enough: `.agents/skills` in your home folder for Codex, OpenCode and Antigravity, and `.claude/skills/bstack` for Claude Code. If you already have an `.agents/skills` folder, let your agent set it up instead.
 
 macOS, Linux or WSL, from the repo root:
 
 ```sh
-mkdir -p ~/.agents/skills ~/.claude/skills
-for skill in "$PWD"/skills/*/; do
-  ln -s "${skill%/}" ~/.agents/skills/
-  ln -s "${skill%/}" ~/.claude/skills/
-done
+mkdir -p ~/.agents ~/.claude/skills
+[ -e ~/.agents/skills ] || ln -s "$PWD/skills" ~/.agents/skills
+[ -e ~/.claude/skills/bstack ] || ln -s "$PWD" ~/.claude/skills/bstack
 ```
 
 Windows PowerShell, from the repo root (no admin rights needed):
 
 ```powershell
-foreach ($root in "$HOME\.agents\skills", "$HOME\.claude\skills") {
-  New-Item -ItemType Directory -Force $root | Out-Null
-  Get-ChildItem skills -Directory | ForEach-Object {
-    New-Item -ItemType Junction -Path "$root\$($_.Name)" -Target $_.FullName | Out-Null
-  }
-}
+New-Item -ItemType Directory -Force "$HOME\.agents", "$HOME\.claude\skills" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.agents\skills" -Target "$PWD\skills"
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\bstack" -Target "$PWD"
 ```
 
 ### Use them on the web
