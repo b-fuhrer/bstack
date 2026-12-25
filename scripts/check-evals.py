@@ -1,19 +1,22 @@
-"""Validate trigger datasets offline."""
+"""Validate both request sets offline."""
 
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals"))
-from run import skill_index, validate_evals
+import run
 
 
 def main():
     try:
-        validate_evals(skill_index())
-    except (ValueError, OSError, KeyError, TypeError) as exc:
-        print(f"Eval validation failed: {exc}", file=sys.stderr)
+        skills = run.skill_descriptions()
+        prompts = [case["prompt"] for path in run.SETS.values() for case in run.load_cases(path, skills)]
+        if len(set(prompts)) != len(prompts):
+            raise ValueError("the two sets share a request")
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        print(f"Eval validation failed: {error}", file=sys.stderr)
         return 1
-    print("Validated both trigger datasets.")
+    print(f"Validated {len(prompts)} requests in {len(run.SETS)} sets.")
     return 0
 
 

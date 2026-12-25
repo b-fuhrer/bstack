@@ -10,8 +10,11 @@ For an agent setting up or updating `bstack`: work in order; before any change, 
 - **Smallest profile:** Pick the smallest `profiles.json` profile covering the work (`core`; `engineering` for technical systems; `full` adds personal taste skills); expand `profiles[profile]` into layers, filter `skills` by `layer`, and add extras only once a need recurs.
 
 ## Merge, never duplicate
-- **Edit what exists:** Merge into each harness's existing instruction file (or create it on first install); where imports work, keep one file that the others import.
-- **Template as a menu:** Offer each `AGENTS.md.template` bullet as a proposal, appending only absent approved rules; keep existing rules unless one contradicts a skill (then ask).
+- **One global rules file:** Merge into one existing instruction file (or create it on first install) and let every other harness read it.
+  - Claude Code: `@path` import in `~/.claude/CLAUDE.md`.
+  - Antigravity: doesn't resolve `@path` in `~/.gemini/GEMINI.md`, so copy the content there and refresh it after every edit, ideally by script. T3 Code takes that file over by itself.
+  - WSL: symlink to the Windows file. On Windows, file symlinks need admin rights and hard links break once a harness rewrites the file.
+- **Template as a menu:** Offer each `AGENTS.md.template` bullet as a proposal, appending only absent approved rules; keep existing rules unless one contradicts a skill (then ask). Recommend the line that asks agents to load every fitting skill to everyone: without it, Claude models skipped half or more of the fitting skills in our tests.
 - **Legacy skills:** Read each installed skill sharing a stack skill's name or trigger and propose keep, replace or move to `archive-skills` beside the harness's `skills` folder, where nothing loads it; never remove or overwrite a user-written directory or foreign link without explicit approval and backup.
 
 ## Link and verify

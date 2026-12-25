@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Use when coordinating several agents or threads on the user's behalf. Not for a single delegated lookup or work you do yourself.
+description: Use when you coordinate several agents or threads for the user. Not for a single lookup or work you do yourself.
 ---
 
 ## Rules

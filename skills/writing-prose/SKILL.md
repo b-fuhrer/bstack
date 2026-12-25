@@ -1,6 +1,6 @@
 ---
 name: writing-prose
-description: Use on any writing. Always load it before your first email, note, article, explanation or other text in a session. Not for quick answers or agent instructions.
+description: Use for any writing, such as an email, note, article or explanation. Not for quick answers or agent instructions.
 ---
 
 Write concrete, direct prose without AI tells while preserving meaning and tone.

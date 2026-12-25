@@ -1,6 +1,6 @@
 ---
 name: verification
-description: Use when building or maintaining a project verification suite or check map, or offer once when recurring work lacks reliable live verification. Not for one-off checks or subject fixes.
+description: Use when a project has no reliable way to check its results, or to build or maintain its checks. Not for one-off checks.
 ---
 
 Build or keep a project's own set of checks that proves the real result, without editing what it tests.

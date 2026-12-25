@@ -37,6 +37,10 @@ New-Item -ItemType Junction -Path "$HOME\.agents\skills" -Target "$PWD\skills"
 New-Item -ItemType Junction -Path "$HOME\.claude\skills\bstack" -Target "$PWD"
 ```
 
+Then add one line to your global instructions, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`. Without it, Sonnet 5.6 often answers right away instead of loading a skill ([measured](evals/RESULTS.md)):
+
+> Load every skill that fits the task before you respond.
+
 ### Use them on the web
 Pack the skills into a ZIP plugin from the repo root:
 
@@ -44,7 +48,7 @@ Pack the skills into a ZIP plugin from the repo root:
 git archive -o bstack.zip HEAD .claude-plugin/plugin.json plugin.json skills
 ```
 
-Upload it in Claude or ChatGPT under Plugins, and again after an update.
+Upload it in Claude or ChatGPT under Plugins, and again after an update. The line above goes into your personal instructions there.
 
 ## Skills
 
@@ -79,7 +83,7 @@ For software, data and infrastructure.
 | `engineering-principles` | Guides the design, building and review of technical systems |
 | `debugging` | Reproduces a failure first, then finds and fixes its root cause |
 | `state-machines` | Models lifecycles as explicit states and transitions |
-| `writing-docs` | Writes technical docs checked against the source |
+| `writing-docs` | Writes project docs checked against the source |
 
 ### Personal
 My own taste; leave them out if yours differs.
@@ -94,7 +98,7 @@ My own taste; leave them out if yours differs.
 
 ## What is tested
 
-The [trigger evals](evals/README.md) check whether a model picks the right skill for a request, with current results in [`evals/RESULTS.md`](evals/RESULTS.md). They don't show that a skill improves the work; that rests on small probes and daily use.
+The [trigger evals](evals/README.md) check whether Claude Code, Codex and Antigravity load the expected skill on their own and leave it alone otherwise. The [results](evals/RESULTS.md) also list the open misses.
 
 ## Contributing
 

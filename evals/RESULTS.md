@@ -1,12 +1,28 @@
 # Evaluation results
 
-Only results for the current skill descriptions. After a description changes, rerun and replace the rows.
+## Loading on its own, 2026-12-25
 
-Take each row from the run's `summary.json`: observed correct/total with its Wilson 95% interval, and every entry of `misses`. Note ties, provider errors and incomplete runs, and use `null` for unknown values. Repeats of one prompt can be correlated.
+All 22 skills with their current texts, on ordinary requests that never mention skills, at low effort. The [README](README.md) explains the method. "With the line" adds the line from [AGENTS.md.template](../AGENTS.md.template) that asks agents to load every fitting skill, then still with a bold label in front.
 
-| Date (UTC) | Dataset | Provider | CLI version | Resolved model | n × repeats | Correct / total | Wilson 95% interval | Run ID and notes |
-|---|---|---|---|---|---|---|---|---|
-| 2026-12-22 | `triggers.json` | `claude` | `2.1.356 (Claude Code)` | `claude-sonnet-5-6` | 72 × 1 | 69 / 72 (95.8%) | 88.5%–98.6% | `triggers-claude-d5ece55dcdae` (router `11850ae78839`; misses: `working-principles/trigger`->`writing-docs`, `decisions/near_miss`->`debugging`, `engineering-principles/sibling`->`none`) |
-| 2026-12-22 | `triggers_holdout.json` (frozen, without `expert-approach`) | `claude` | `2.1.356 (Claude Code)` | `claude-sonnet-5-6` | 26 × 1 | 26 / 26 (100.0%) | 87.1%–100.0% | `triggers-claude-cbe638769b5c` (router `11850ae78839`; no misses) |
+| Agent | Set | Loads when wanted | Stays out when not wanted |
+|---|---|---:|---:|
+| Sonnet 5.6, with the line | tuning | 22/22 | 22/22 |
+| Sonnet 5.6, with the line | holdout | 21/22 | 22/22 |
+| Gemini Helium, with the line | tuning | 22/22 | 22/22 |
+| Gemini Helium, with the line | holdout | 21/22 | 22/22 |
+| Sonnet 5.6, without the line | tuning | 10/22 | not run |
+| Sonnet 5.6, without the line | holdout | 10/22 | not run |
 
-- **`writing-prose` in real sessions:** In Claude Code (Sonnet, low effort, each request twice) it loaded for an email 2/2, a blog intro 2/2, a private note 1/2, a long explanation 0/2 and two quick questions 0/4. Milder wording (`Use when writing or editing any text ...`) loaded in 0 of 12. `Always load it before your first reply in a session.` loaded in 11 of 12, also for quick questions, which is not wanted.
+Without the line, Sonnet usually answers directly although a description fits.
+
+## Open misses
+
+- **`verification`:** Both agents missed the holdout request.
+- **`debugging`:** In short trials of this text, Sonnet also loaded it in 1 of 2 runs for bread that didn't rise. It stayed out in the final run.
+
+## Limits
+
+- **One run per request:** The table shows weak spots, not success rates.
+- **Holdout used more than once:** Its misses were known when some descriptions were reworded, and `debugging` and `check-numbers` were tried on it. The next round needs a new one.
+- **Not run:** GPT-6.2 Sol and Opus, with the current texts.
+- **Loading only:** Whether a skill improves the work was not measured.

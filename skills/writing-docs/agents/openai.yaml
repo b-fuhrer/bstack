@@ -1,6 +1,6 @@
 interface:
   display_name: "Writing Docs"
-  short_description: "Write technical docs checked against the source"
+  short_description: "Write project docs checked against the source"
 
 policy:
   allow_implicit_invocation: true

@@ -1,43 +1,41 @@
 # Skill evaluations
 
-Run from the repo root with Python 3.9 or newer. The harness uses only the standard library.
+Do the skills load on their own when they should, and stay out of the way otherwise? Every request goes unchanged to a fresh agent session. It never mentions skills or asks the agent to pick one. The runner adds only the line "Load every skill that fits the task before you respond." from [AGENTS.md.template](../AGENTS.md.template), which users are asked to add too. Codex and Antigravity may also read your global instructions. The runner reads the session's event log and records which skills it really loaded.
 
 ```sh
-python scripts/check-skills.py
 python scripts/check-evals.py
 python evals/selftest.py
-python evals/run.py triggers --dry-run
-python evals/run.py triggers --provider codex --model MODEL --repeats 3
-python evals/run.py triggers --dataset evals/triggers_holdout.json --dry-run
+python evals/run.py sonnet
+python evals/run.py sol --set holdout
+python evals/run.py helium --skill debugging --repeats 3
+python evals/run.py sonnet --effort low --without-rule
 ```
 
-Each prompt is classified against the full skill index or `none`. This measures forced-choice selection, not whether a harness loads the skill or whether it improves the work. A near miss looks close to a skill but expects `none`; a sibling expects a neighboring skill. Use `--skill` to select a skill's cases and `--workers` to control concurrency.
+The first two are free. The others use your signed-in CLI, one short session per request.
 
-Use [triggers.json](triggers.json) to tune descriptions and the frozen [holdout](triggers_holdout.json) to check generalization.
+| Agent | Model | What counts as loaded |
+|---|---|---|
+| `sonnet` | Claude Code, Sonnet 5.6 | A `Skill` call with a successful result |
+| `sol` | Codex, GPT-6.2 Sol | A successful read of the skill's `SKILL.md` |
+| `helium` | Antigravity, Gemini Helium | A finished read of the skill's `SKILL.md` |
 
-Live runs save `summary.json` and `evidence.jsonl` under `evals/.runs/<run-id>/`. Provider errors exit 1; after three errors the runner stops scheduling requests and records calls already in flight. Record verified results in [RESULTS.md](RESULTS.md).
+Effort is medium unless you pass `--effort`.
 
-## Providers
+`helium` reads the skills linked in `~/.gemini/config/skills` and refuses to run if they differ from this checkout. The Antigravity CLI updates itself, so point `AGY_CLI` at a copy if another program manages it.
 
-| Provider | Setup |
-|---|---|
-| `codex`, `claude`, `opencode` | Sign in to the local CLI. Pin `--model` for comparisons. |
-| `openai-compat` | Set `OPENAI_BASE_URL` to the API base, such as `http://localhost:11434/v1`; it defaults to `https://api.openai.com/v1`. Set `OPENAI_API_KEY` if needed and pass `--model`. |
-| `custom` | Pass `--provider-cmd` with a command that reads the prompt on stdin and returns only `{"skill":"none"}` or the chosen skill in that JSON shape on stdout. |
+## The two sets
+Each skill has one `load` request, where a person would want it, and one `skip` request from nearby, where they wouldn't. Another skill may load on a `skip` request.
 
-Use `--dry-run` to inspect the selected provider without making requests.
+- **[cases.json](cases.json):** For tuning descriptions.
+- **[holdout.json](holdout.json):** Written by a session that saw a plain summary of each skill's purpose, but neither the descriptions nor the tuning set. Open it only after the descriptions are final, and never tune on it. After that, a new round needs a new holdout.
 
-## Add cases
+## Reading a result
+- **Stops early:** A session ends once the expected skill has loaded, or after eight other tool calls. The result covers loading, not whether the skill improves the work.
+- **No result is not a pass:** Sessions that fail, time out or don't show every skill count as errors.
+- **Small samples:** One request per skill and model shows weak spots, not a success rate.
 
-Keep the `trigger`, `near_miss`, and `sibling` entries in [triggers.json](triggers.json). Append strings to `extra_triggers` or `extra_near_misses`, or `[expected_skill, prompt]` pairs to `extra_siblings`. The runner also accepts flat case lists with unique `id` and `prompt`, `skill`, `kind`, and `expected` fields. Freeze holdout prompts before tuning descriptions.
-
-- **A miss is a finding:** Fix the description, or keep the miss. Change or remove a missed prompt only when its label is wrong for a human reader, and give the reason in [RESULTS.md](RESULTS.md).
-- **Keep prompts independent:** Write them as a user would ask, without distinctive phrases from the skill.
-- **Compare like with like:** Compare complete runs of the same model. `prompts_sha256` covers prompts and labels, `router_sha256` the descriptions; only the one you changed on purpose may differ.
-
-## Before building an outcome eval again
-
-The outcome suites were dropped in December 2026: they were rebuilt several times and never showed whether a skill helps.
-
-- **Name the target:** Write down which skill rule each check can catch, and which decision each result would change.
-- **One paired pilot first:** Run one rough task with and without the skill, several times each, before writing references, graders or more tasks. Stop if the run without the skill already passes, or if the behavior in the target does not differ.
+## Changing a description
+- **Fix the wording, not the case:** Never put words from a missed request into the description. It has to read naturally to someone who has never seen the sets.
+- **Leave eagerness to the rule:** A description says when a skill fits. That fitting skills get loaded at all is the job of the line in the template.
+- **Change what fails widely:** Act when a skill misses with several models or repeatedly with one. Then check the `skip` requests too.
+- **Leave a miss standing:** If wordings stop making a difference, record it in [RESULTS.md](RESULTS.md) and stop.

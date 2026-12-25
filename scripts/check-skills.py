@@ -20,6 +20,14 @@ WARN_BULLETS_PER_HEADING = 8
 WARN_WORDS_PER_BULLET = 60
 
 
+def own_skill_dirs() -> list[pathlib.Path]:
+    """Skip skills from elsewhere, which .git/info/exclude keeps out of the repo."""
+    def ignored(path: pathlib.Path) -> bool:
+        return subprocess.run(["git", "check-ignore", "-q", str(path)], cwd=ROOT).returncode == 0
+
+    return sorted(p for p in SKILLS_DIR.iterdir() if p.is_dir() and not ignored(p))
+
+
 def parse_frontmatter(text: str, path: pathlib.Path) -> tuple[dict[str, str], str, list[str]]:
     errors: list[str] = []
     lines = text.splitlines()
@@ -191,7 +199,7 @@ def skill_words(files: dict[str, str]) -> tuple[int, int]:
 
 def skill_files(ref: str | None = None) -> dict[str, str]:
     if ref is None:
-        return {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in SKILLS_DIR.rglob("*.md")}
+        return {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for d in own_skill_dirs() for p in d.rglob("*.md")}
     archive = subprocess.run(["git", "archive", ref, "skills"], cwd=ROOT, capture_output=True)
     if archive.returncode:
         raise SystemExit(f"Cannot read skills at {ref}: {archive.stderr.decode(errors='replace').strip()}")
@@ -222,7 +230,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--since", metavar="REF", help="Compare the word count with this commit")
     args = parser.parse_args()
-    skill_dirs = sorted(p for p in SKILLS_DIR.iterdir() if p.is_dir())
+    skill_dirs = own_skill_dirs()
     all_errors: list[str] = []
     all_warnings: list[str] = []
 

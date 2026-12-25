@@ -1,6 +1,6 @@
 ---
 name: align-intent
-description: Use when aligning on what to build and why before planning, or offer once when an expensive ask is underspecified. Not for how to build or cheap-to-undo tasks.
+description: Use when it is unclear what the user wants, or to agree on what to build and why. Not for tasks that are cheap to undo.
 ---
 
 Align on what to produce and why (leaving how to build it to implementation or approach design) by proposing concrete choices instead of open-ended questions.

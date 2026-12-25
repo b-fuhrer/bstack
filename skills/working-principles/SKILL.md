@@ -1,6 +1,6 @@
 ---
 name: working-principles
-description: Use for substantive planning, building, changing or reviewing work across domains. Not for quick answers or casual conversation.
+description: Use for any non-trivial work, in any field. Not for quick questions or small obvious edits.
 ---
 
 ## Approach
@@ -19,7 +19,7 @@ description: Use for substantive planning, building, changing or reviewing work 
 - **Stay in scope:** Do what was asked, to the depth asked. Close any gap your own change opens or widens. Fix small, obvious errors you come across as a separate change; list bigger ones under "Noticed" unless they block the task.
 
 ## Doing the work
-- **Vertical slices (shift left):** Build one thin end-to-end path first, starting with the riskiest part. Pull cheap checks and feedback into each step rather than leaving them for the end.
+- **Vertical slices (shift left):** Build one thin end-to-end path first, starting with the riskiest part. Check each step as you go; where nothing existing can, build the smallest check that does.
 - **Build the lever:** When work repeats, do one unit by hand, then automate the rest with the project's own tooling (script, formula, template) and prove it on that unit. Never a framework.
 - **Keep the user in the loop:** While you work, show pieces with a large blast radius (much further work depends on them) that the user can look at and react to: a short overview, an interface, the first real example. Don't wait for an answer.
 - **Current sources:** Check version- or date-dependent facts against the source for the version in use, not memory, and name the source.

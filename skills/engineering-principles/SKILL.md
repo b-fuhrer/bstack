@@ -1,6 +1,6 @@
 ---
 name: engineering-principles
-description: Use when designing, building or reviewing technical systems (software, data, infrastructure or architecture). Not for pure prose, non-technical work or tiny mechanical edits.
+description: Use when designing, building, changing or reviewing software, data systems or infrastructure. Not for purely mechanical edits.
 ---
 
 Builds on `working-principles`; this adds only what is specific to engineering.

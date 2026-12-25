@@ -1,6 +1,6 @@
 ---
 name: check-numbers
-description: Use when scrutinizing numbers, research or survey claims, evals, benchmarks or speed claims. Not for arithmetic, exact lookups or verification suites.
+description: Use when relying on or measuring numbers, such as statistics, studies, evals or benchmarks. Not for arithmetic or simple lookups.
 ---
 
 Treat every number, claim or speedup as guilty until you know how it was measured and how much it varies.

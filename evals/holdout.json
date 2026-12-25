@@ -1,0 +1,103 @@
+{
+  "working-principles": {
+    "load": "My aunt died and I'm the one sorting out her flat: three weeks until the keys go back, a landlord, two cousins who want the furniture, and a pile of unopened mail. Can you take this on with me and get me to the point where it's all done?",
+    "skip": "Can you put these errands in a sensible order for tomorrow morning? Pharmacy opens at 9, dry cleaner at 8, dropping the dog at my sister's any time, and the frozen stuff from the supermarket should come last."
+  },
+  "adversarial-review": {
+    "load": "Am Samstag um 6 stellen wir die Buchhaltung unserer Tierarztpraxis um: Freitagabend alten Stand exportieren, Samstag importieren, danach wird die alte Lizenz sofort gekündigt. Montag 8 Uhr ist normaler Betrieb. Ich hab ein mulmiges Gefühl, übersehen wir was?",
+    "skip": "Schau bitte kurz über meine Packliste für zwei Nächte Hamburg, fehlt was? Zahnbürste, Ladekabel, 2 Shirts, Regenjacke, Schlafsachen, Bahnticket."
+  },
+  "align-intent": {
+    "load": "I want to do something big for the kids in our neighbourhood, maybe a workshop space, maybe more like a summer thing, I don't really know. I've got about 40k from selling the van and I'd like to start spending it in January.",
+    "skip": "I'd like to do something nice for my neighbour who watered my plants for two weeks. Budget is 20 euros, she likes tea and crosswords. Give me five ideas."
+  },
+  "audit": {
+    "load": "This little toolbox for our food bank has been growing for six years and four different volunteers have touched it. I honestly don't know what's still needed in there and what could blow up on us. Can you go through all of it and tell me?",
+    "skip": "In stock.py there's a function called old_total that nobody calls anymore. Please just delete it and leave the rest alone.",
+    "files": {
+      "stock.py": "import csv\n\ndef load(path):\n    return list(csv.DictReader(open(path)))\n\ndef total(rows):\n    return sum(int(r['qty']) for r in rows)\n\ndef old_total(rows):\n    t = 0\n    for r in rows:\n        t = t + int(r['qty'])\n    return t",
+      "report.py": "from stock import load, total\n\nDB_PASSWORD = 'changeme'  # still used?\n\nrows = load('C:/Users/marta/Desktop/stock_2021.csv')\nprint('Total items:', total(rows))",
+      "README.txt": "Run report.py every Friday.\nLabel printer script: see Jonas (left 2022)\nexport_v2 is the right one, not export_final"
+    }
+  },
+  "catch-up": {
+    "load": "Ich übernehme ab heute die Schülerzeitung von Frau Demir, die ist länger krank. Im Ordner liegt, was sie hinterlassen hat. Wo stehen wir und was muss ich als Erstes anpacken?",
+    "skip": "Trag in offen.md bitte ein, dass das Interview mit dem Hausmeister erledigt ist.",
+    "files": {
+      "offen.md": "# Offen\n- [ ] Interview Hausmeister (Lina, 8b)\n- [ ] Fotos Sporttag: Einwilligungen fehlen noch\n- [x] Titelbild ausgesucht\n- [ ] Druckerei: Angebot bis 15. bestätigen",
+      "notizen.md": "12.11. Umfang jetzt 24 statt 32 Seiten, Rektorat will sparen\n19.11. Mensa-Artikel zurückgestellt, Ärger mit dem Caterer\n26.11. Neue Druckerei angefragt, alte zu teuer",
+      "seitenplan.txt": "S.1 Titel\nS.2-3 Editorial, Inhalt\nS.4-7 Sporttag\nS.8-9 Mensa ???\nS.10-11 Interview Hausmeister\nRest offen"
+    }
+  },
+  "check-numbers": {
+    "load": "Our physio practice tried a new back pain programme: 14 patients, average pain went from 6.8 to 4.1 in eight weeks, and 5 others dropped out. My boss wants to put \"cuts pain by 40%\" on the posters. Can we say that?",
+    "skip": "Can you add up our ski trip costs and split them across 6 people? Cabin 840, petrol 132.50, groceries 217.80, lift passes 1,026."
+  },
+  "debugging": {
+    "load": "Seit ungefähr zwei Wochen fliegt bei uns abends die Sicherung in der Küche, aber nicht jeden Tag. Mal läuft die Spülmaschine, mal nur der Backofen, gestern lief gar nichts Großes. Der Elektriker kommt erst im Januar, was könnte dahinterstecken?",
+    "skip": "Unsere Spülmaschine zeigt E15, der Techniker kommt am Dienstag. Was sollte ich bis dahin schon wegräumen und bereitlegen, damit er gut drankommt?"
+  },
+  "decisions": {
+    "load": "I've been offered a permanent teaching post in Leeds but my partner has just started her training here in Bristol. If I say no, they won't ask again, and I have to answer by the 9th. I keep going round in circles.",
+    "skip": "Pasta bake or curry tonight? I've got chickpeas, half a tin of coconut milk and spinach that needs using up, and about 30 minutes."
+  },
+  "domain-glossary": {
+    "load": "In our clinic the front desk says \"case\" for each visit, the doctors mean the whole illness, and billing means one invoice. Last month we reported three different case totals to the management and everyone was sure they were right.",
+    "skip": "What's a friendlier word for \"case\" when talking to patients on the phone? As in \"I'll just open your case\". Three or four options please."
+  },
+  "engineering-principles": {
+    "load": "I want our bike repair shop's job tickets out of the shared spreadsheet and into a small app with a proper database. Three mechanics use it at once, customers get a text when the bike is ready, and we need the history from the past years. Can you build it?",
+    "skip": "I need a formula for one cell in my spreadsheet: if the date in B2 is more than 14 days ago and C2 is empty, show \"call customer\", otherwise nothing."
+  },
+  "html-artifact": {
+    "load": "Für Opas 80. möchte ich allen Verwandten etwas schicken, das sie am Handy einfach antippen und durchklicken können: seine Stationen 1946 Breslau, 1953 Kassel, 1971 eigene Bäckerei, 2009 Ruhestand, jeweils mit einem kleinen Text. Ohne App und ohne Anmeldung.",
+    "skip": "Auf unserer Vereinsseite soll dieser Satz fett sein und auf die Kontaktseite verlinken: \"Fragen? Schreib uns!\" Die Adresse ist /kontakt. Was muss ich da in das HTML-Feld einfügen?"
+  },
+  "learn-from-mistakes": {
+    "load": "Third time this term I've sent the choir kids to the wrong hall because the school changed it and I was looking at the old plan. I apologise, promise to be careful, and then it happens again. I'm sick of it.",
+    "skip": "I sent the choir parents the wrong hall for tonight, it's the gym and not the music room, 6pm. Quick correction text please, one line, nothing dramatic."
+  },
+  "markdown": {
+    "load": "Mach mir daraus bitte was Aufgeräumtes für mein Obsidian: Elternabend 3b, Klassenfahrt 12.-14. Mai Eifel, 145 Euro bis 1. März, Herr Voss sucht noch 2 Begleitpersonen, Läuse mal wieder, Lesepaten ab Februar dienstags, wer Kuchen fürs Fest macht ist noch offen, Handyregel wird im nächsten Elternabend besprochen.",
+    "skip": "Kannst du mir diese Notiz in normalen Text ohne Sternchen und Rauten umwandeln, damit ich sie per SMS schicken kann? \"## Einkauf **heute** - Milch - *Hafer*flocken - 6 Eier\""
+  },
+  "orchestrate": {
+    "load": "I've got 60 oral history interviews to get summarised, tagged and cross-referenced by Friday, and I want a bunch of Claudes going through them in parallel. Last time two of them overwrote each other's work and one invented its own tags. How do we run this properly?",
+    "skip": "There are five of us volunteers cleaning up the riverbank on Saturday from 10 to 1. Jobs are litter, brambles, painting the bench and making tea. Who does what when, so nobody's standing around?"
+  },
+  "prototype": {
+    "load": "I can't tell whether our museum's audio guide for kids should be a treasure hunt, a talking fox or just short stories. Everyone on the team has an opinion and nobody can picture the others' version. I'd love to have something to put in front of a few kids next week.",
+    "skip": "We've settled on the talking fox for the kids' audio guide. Please write the final welcome line he says at the entrance, max 25 words, cheeky but not babyish."
+  },
+  "show-me": {
+    "load": "Ich kapier nicht, wie das mit unserer Heizung zusammenhängt: Wärmepumpe, Pufferspeicher, Warmwasserspeicher, Fußbodenheizung unten, Heizkörper oben und dann noch ein Mischer. Der Installateur hat es mir zweimal erklärt und ich steige immer noch aus.",
+    "skip": "Der Installateur fragt, welche Raumtemperaturen wir wollen. Schreib mir das als kurze Liste zum Weiterschicken: Bad 23, Wohnzimmer 21, Schlafzimmer 17, Flur 18, Kinderzimmer 20."
+  },
+  "state-machines": {
+    "load": "In our library's loan system a book can be reserved, on loan, overdue, lost or in repair. Yesterday one was lost and reserved at the same time, and another went from repair straight to overdue without anyone borrowing it. Staff just click whatever makes the warning go away.",
+    "skip": "What colours would you give these labels on our library shelf cards: reserved, on loan, overdue, lost, in repair? They should be easy to tell apart for colour-blind staff too."
+  },
+  "tutor": {
+    "load": "I've got my sailing theory exam in ten days and right-of-way rules just won't stick. I read the chapter, nod along, and get half of them wrong. Can we work on it together for a bit each evening?",
+    "skip": "Make me a one-page cheat sheet of the basic right-of-way rules between two sailing boats that I can print and stick in the cabin. I know them already, it's for guests."
+  },
+  "verification": {
+    "load": "Jeden Monat gleiche ich die Stundenzettel von 23 Pflegekräften per Auge mit dem Dienstplan ab: Pausen eingetragen, keine Doppelschichten, Summe stimmt. Das kostet mich einen halben Tag und trotzdem rutscht immer was durch. Beides liegt als CSV vor.",
+    "skip": "Stimmt dieser Stundenzettel? Mo 7:00-15:30, Di 7:00-15:30, Mi frei, Do 13:00-21:00, jeweils 30 Minuten Pause, eingetragen sind 23,5 Stunden."
+  },
+  "writing-docs": {
+    "load": "People keep emailing me about how to get my little backup tool running and what the options do. There's basically nothing to read except the code. Can you fix that so they can help themselves?",
+    "skip": "Someone asked me what --keep does in my backup tool. Give me a two-sentence reply I can paste into the chat.",
+    "files": {
+      "backup.py": "import argparse, shutil, time, pathlib\n\np = argparse.ArgumentParser()\np.add_argument('source')\np.add_argument('target')\np.add_argument('--keep', type=int, default=5)\na = p.parse_args()\n\nt = pathlib.Path(a.target)\nshutil.make_archive(str(t / time.strftime('%Y%m%d-%H%M%S')), 'zip', a.source)\nfor old in sorted(t.glob('*.zip'))[:-a.keep]:\n    old.unlink()"
+    }
+  },
+  "writing-for-agents": {
+    "load": "The chat assistant in our garden centre's web shop keeps promising delivery dates and recommending plants we don't sell. This is all it's been told: \"You are a helpful garden expert. Be friendly. Always give the customer an answer. Do not say wrong things.\" Can you sort that out?",
+    "skip": "Our new weekend temp at the garden centre starts Saturday. Write her a short note on the till: greet people, never promise delivery dates, ask Tom about plant diseases, cash up at 5:45."
+  },
+  "writing-prose": {
+    "load": "Meine Nachbarin hat sich über das Klavierüben meiner Tochter beschwert, ziemlich scharf, per Zettel an der Tür. Ich will ihr antworten, freundlich, aber ohne klein beizugeben: Wir halten die Ruhezeiten ein, und 45 Minuten am Nachmittag müssen drin sein.",
+    "skip": "Meine Tochter übt täglich 45 Minuten Klavier, will aber montags und donnerstags wegen Handball nicht. Verteil mir bitte Tonleitern, die Sonatine und das Vorspielstück sinnvoll auf die übrigen fünf Tage."
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: writing-docs
-description: Use when writing, restructuring or auditing technical or project documentation. Not for chat or general prose.
+description: Use when writing, restructuring or auditing documentation for a project or product. Not for chat or general prose.
 ---
 
 Structure documentation so every page does one job, every fact has one home linked with a one-line gloss, and every example is true at the commit that lands it.

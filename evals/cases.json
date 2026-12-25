@@ -1,0 +1,115 @@
+{
+  "working-principles": {
+    "load": "Organisiere den Umzug unseres Büros im März mit 12 Leuten.",
+    "skip": "Welcher Wochentag ist der 3. März 2027?"
+  },
+  "adversarial-review": {
+    "load": "We're about to delete the old customer database tonight and can't get it back. Are we missing anything?",
+    "skip": "What could go wrong if I repot my orchid in winter?"
+  },
+  "align-intent": {
+    "load": "I want to build an app for our neighbourhood. I haven't really thought it through yet.",
+    "skip": "We send a short newsletter to 200 members every Friday. Which tool does that with the least effort?"
+  },
+  "audit": {
+    "load": "This project has grown for three years and nobody understands all of it anymore. What can go?",
+    "skip": "Is parse_old still used anywhere?",
+    "files": {
+      "main.py": "from parser import parse, parse_old\nfrom export import to_csv, to_xml, to_pdf\n\ndef run(path):\n    rows = parse(path)\n    to_csv(rows)\n",
+      "parser.py": "def parse(path):\n    return [line.split(';') for line in open(path)]\n\ndef parse_old(path):\n    return [line.split(',') for line in open(path)]\n",
+      "export.py": "def to_csv(rows): ...\ndef to_xml(rows): ...\ndef to_pdf(rows): ...\n"
+    }
+  },
+  "catch-up": {
+    "load": "I haven't touched this since October. Where was I and what's next?",
+    "skip": "Wie viele offene Punkte stehen in TODO.md?",
+    "files": {
+      "TODO.md": "- [x] Collect recipes from the family\n- [x] Pick a print shop\n- [ ] Photos for the desserts\n- [ ] Ask Aunt Ruth about the missing amounts\n- [ ] Layout\n",
+      "notes.md": "Oct 9: print shop needs the PDF six weeks before Christmas. Layout started in Scribus, two pages done.\n"
+    }
+  },
+  "check-numbers": {
+    "load": "The vendor says their tool makes teams 40% more productive. Can I put that in my pitch?",
+    "skip": "My neighbour says you shouldn't water plants at noon. True?"
+  },
+  "debugging": {
+    "load": "This worked yesterday and now it prints nothing. Why?\n\nimport csv\nrows = csv.DictReader(open('sales.csv'))\nprint(len(list(rows)), 'rows')\nfor row in rows:\n    print(row['shop'], row['total'])",
+    "skip": "My sourdough didn't rise, why?"
+  },
+  "decisions": {
+    "load": "Postgres or SQLite for our club's member data? We'll be stuck with it for years.",
+    "skip": "Which file does the login request go through first?",
+    "files": {
+      "app.py": "from auth import login\n\nroutes = {'/login': login}\n",
+      "auth.py": "def login(request):\n    return check(request.user, request.password)\n"
+    }
+  },
+  "domain-glossary": {
+    "load": "Sales calls everyone who signs up a customer, finance only those who paid. Our reports never match and we keep talking past each other.",
+    "skip": "What does churn mean?"
+  },
+  "engineering-principles": {
+    "load": "Build me a small service that takes in readings from our greenhouse sensors and stores them.",
+    "skip": "Change the port in config.yaml to 9090.",
+    "files": {
+      "config.yaml": "host: localhost\nport: 8080\n"
+    }
+  },
+  "html-artifact": {
+    "load": "Make a page for my parents that explains how their new heat pump works. One file they can just open.",
+    "skip": "Make the heading in our React header green.",
+    "files": {
+      "Header.tsx": "export const Header = () => <h1 className=\"text-gray-900\">Museum</h1>;\n"
+    }
+  },
+  "learn-from-mistakes": {
+    "load": "Das ist jetzt das dritte Mal, dass die falsche Preisliste an Kunden rausging. Das darf nicht nochmal passieren.",
+    "skip": "I sent a customer the wrong price list. What's the quickest way to recall an email in Outlook?"
+  },
+  "markdown": {
+    "load": "Mach mir daraus eine Notiz für mein Obsidian: Photosynthese, Lichtreaktion im Thylakoid, spaltet Wasser, macht ATP und NADPH. Calvin-Zyklus im Stroma, bindet CO2 mit RuBisCO, macht G3P. Begrenzt durch Licht, CO2, Temperatur.",
+    "skip": "Tick off this line for me: '- [ ] Layout'"
+  },
+  "orchestrate": {
+    "load": "Have three agents each look into one city for our team trip, Porto, Ghent and Turin, and give me one summary at the end.",
+    "skip": "Is October a good time to visit Porto?"
+  },
+  "prototype": {
+    "load": "I can't decide how our booking form should feel. Let me try a few versions.",
+    "skip": "We settled on the three-step booking form. Write the HTML for step one, just name and email."
+  },
+  "show-me": {
+    "load": "Ich verstehe nicht, wie der Login über Google funktioniert. Wer redet da wann mit wem?",
+    "skip": "What does OAuth stand for?"
+  },
+  "state-machines": {
+    "load": "Our orders can be open, paid, shipped, cancelled or refunded, and the code keeps letting impossible things happen, like shipping a cancelled one. How do we fix that properly?",
+    "skip": "Add an optional notes column to our orders table in Postgres."
+  },
+  "tutor": {
+    "load": "Quiz me on Spanish past tenses until I get them right.",
+    "skip": "How do you form the simple past in Spanish?"
+  },
+  "verification": {
+    "load": "Before every release I click through the same 20 things by hand. Can we make that repeatable?",
+    "skip": "Does 1,240 + 860 + 95 really add up to 2,195?"
+  },
+  "writing-docs": {
+    "load": "Our little tool has no README. Write one.",
+    "skip": "Write a toast for my sister's wedding, she's a diver and always late.",
+    "files": {
+      "shrink.py": "\"\"\"Shrink photos in a folder.\"\"\"\nimport argparse\n\np = argparse.ArgumentParser()\np.add_argument('folder')\np.add_argument('--max', type=int, default=1600, help='longest side in pixels')\np.add_argument('--dry-run', action='store_true')\n"
+    }
+  },
+  "writing-for-agents": {
+    "load": "My coding agent ignores half of what's in CLAUDE.md. Can you fix the file?",
+    "skip": "Write a short guide for new colleagues on how to request holidays.",
+    "files": {
+      "CLAUDE.md": "# Rules\nPlease always try to write good code and be careful. It is very important that you test things where appropriate. We use pnpm not npm. Never forget to be concise. When doing database things remember migrations. Tests are run with pnpm test. Also do not touch the legacy folder unless needed.\n"
+    }
+  },
+  "writing-prose": {
+    "load": "Schreib meiner Vermieterin, dass die Heizung seit einer Woche nicht geht.",
+    "skip": "How do you say thank you in Japanese?"
+  }
+}

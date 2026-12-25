@@ -1,6 +1,6 @@
 ---
 name: learn-from-mistakes
-description: Use for retrospectives or recurring mistakes needing a guardrail, or offer once when user frustration signals repeated friction. Not for one-off fixes.
+description: Use when the same mistake or frustration keeps coming back, or for a retrospective. Not for one-off fixes.
 ---
 
 Turn repeated friction and session failures into durable structural guardrails rather than fragile prose reminders.

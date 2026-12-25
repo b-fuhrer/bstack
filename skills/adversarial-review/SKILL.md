@@ -1,6 +1,6 @@
 ---
 name: adversarial-review
-description: Use when reviewing or before finishing high-impact, irreversible, ambiguous or unverified work. Not for routine review.
+description: Use when reviewing or finishing work that is high-stakes, hard to undo or unverified. Not for routine review.
 ---
 
 Subject high-stakes work (plans, analyses, models, docs or code) to fresh-context adversarial scrutiny where only evidenced findings survive.

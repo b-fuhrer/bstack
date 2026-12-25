@@ -1,6 +1,6 @@
 ---
 name: html-artifact
-description: Use when building or revising standalone single-file HTML. Not for websites, built apps or inline visuals.
+description: Use when building or revising self-contained HTML, as a file or rendered inline. Not for websites, built apps or simple diagrams.
 ---
 
 Build one self-contained `.html` file that makes the subject clearer to see or use than prose, written for a viewer who is new here.
@@ -17,7 +17,7 @@ Build one self-contained `.html` file that makes the subject clearer to see or u
 - **Self-contained:** Inline essential CSS, JavaScript, data and required assets in one `.html` file so it opens cleanly offline with no build step and no external CDNs unless explicitly requested. Use system font stacks by default; embed custom fonts only when justified.
 - **Theme through tokens:** Declare tokens on `:root`, reassign only tokens under `@media (prefers-color-scheme: dark)` (plus `:root[data-theme="dark"|"light"]` only when the page has a toggle), and give components token-only styles; single-theme is valid only as a deliberate choice.
 - **Accessible by default:** Use semantic HTML, visible keyboard focus, keyboard-operable controls and `prefers-reduced-motion` handling.
-- **Verify rendered output:** Open or render the artifact at wide and narrow viewports when tooling exists, exercise interactive states, fix overlap/clipping/console errors, and return the file path plus a concise note on key choices.
+- **Verify rendered output:** Open or render the artifact at wide and narrow viewports when tooling exists, exercise interactive states, fix overlap/clipping/console errors, and return the file path (or render it inline) plus a concise note on key choices.
 
 ## References
 | Reference | Read when |

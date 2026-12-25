@@ -1,6 +1,6 @@
 ---
 name: markdown
-description: Use when creating or editing Markdown notes and files, or condensing source material into a Markdown overview. Not for agent instructions.
+description: Use when creating or restructuring Markdown notes, or condensing sources into one. Not for small edits or agent instructions.
 ---
 
 Make Markdown notes easy to scan while preserving substance and minimizing the context a reader must retain; project conventions win where they conflict.

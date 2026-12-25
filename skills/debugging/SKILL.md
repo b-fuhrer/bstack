@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: Use when diagnosing a bug, failure, crash, wrong output or unexpected behavior. Not for routine feature work or optimizing code that already works correctly.
+description: Use when finding or fixing the cause of a failure or unexpected behavior. Not for tuning code that works.
 ---
 
 Build a tight failing reproduction first, isolate the root cause with falsifiable probes, and fix the fault at its origin.

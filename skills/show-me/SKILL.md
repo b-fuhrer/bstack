@@ -1,6 +1,6 @@
 ---
 name: show-me
-description: Use when an inline visual helps the user grasp a structure, flow, comparison or change clearer than prose. Not for standalone HTML files.
+description: Use when a diagram or other inline visual explains something better than prose. Not for standalone HTML files.
 ---
 
 Make the idea visible inline so the reader grasps structure, relationships, sequence or change at a glance without reconstructing it from prose.

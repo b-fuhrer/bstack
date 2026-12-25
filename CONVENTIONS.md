@@ -2,6 +2,7 @@
 - **Language:** Files in English.
 - **One home:** Each fact lives in one file; others link to it.
 - **Credits:** Adapting text or ideas from a source updates `CREDITS.md`.
+- **Plugin manifests:** They list no skills, so skill changes need no edit there.
 
 ## Decisions
 - **Reversals are visible:** Before merging, splitting or removing a skill, check its recorded decisions (`decisions` skill) and tell the user which one the change reverses.
@@ -9,6 +10,11 @@
 ## Branches
 - **`current`:** The user's actual state. Every change goes here first.
 - **`main`:** The public version. When the user says `current` is good, squash its new commits, point `main` at the result and push both. CI runs only here.
+
+## Live links
+- **Edits are live:** Every tool reads the main checkout, so unfinished edits go in a worktree. Don't move the checkout or switch it off `current`.
+- **Skills from elsewhere:** They land in `skills/` too. Keep them out of the repo: add `/skills/<name>/` to `.git/info/exclude`.
+- **Web copies:** After skill changes, remind the user to upload again.
 
 ## Commits
 - **Format:** Conventional Commits, one logical change each; the body says why.
@@ -27,6 +33,7 @@
 - **Descriptions:** Trigger-only (`Use when ... Not for ...`), under ~200 characters; never summarize the body.
 - **One `agents/openai.yaml` per skill:** Codex shows its name and short description; update both when the skill's purpose changes.
 - **Explicit-only, not manual-only:** The user dictates, and a manual-only switch also blocks spoken requests. A skill the user starts stays model-invocable with "Use only when explicitly asked to ..." (`tutor`). `check-skills.py` names the three switches a manual-only skill needs; claude.ai rejects uploads with `disable-model-invocation`.
+- **Only current results:** `evals/RESULTS.md` keeps only results for the skills and descriptions as they are now; replace the old ones when those change.
 - **Scope neutrality:** General skills stay domain-agnostic (projects, docs, analyses, workflows and code); code-only rules belong in engineering skills. Nothing employer-specific.
 - **Anti-erosion:** Keep one-clause reasons that let an agent generalize, never paraphrase a named checkable test into a topic label, and add a new clause only when you can name the realistic misfire it prevents.
 

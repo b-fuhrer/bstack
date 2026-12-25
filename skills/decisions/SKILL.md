@@ -1,6 +1,6 @@
 ---
 name: decisions
-description: Use when making or reversing a hard-to-reverse choice, or asked why something is built this way. Not for runtime walkthroughs.
+description: Use when making or reversing a choice that is hard to change later, or asked why it was made. Not for how code runs.
 ---
 
 Keep project decisions durable and non-stale via `Decision:` trailers in git history, or `DECISIONS.md` where there is no repository.
