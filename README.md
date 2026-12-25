@@ -98,7 +98,7 @@ My own taste; leave them out if yours differs.
 
 ## What is tested
 
-The [trigger evals](evals/README.md) check whether Claude Code, Codex and Antigravity load the expected skill on their own and leave it alone otherwise. The [results](evals/RESULTS.md) also list the open misses.
+The [trigger evals](evals/README.md) check whether Claude Code, Codex and Antigravity load the expected skill on their own and leave it alone otherwise. The [results](evals/RESULTS.md) also show the open misses and what two rules change.
 
 ## Contributing
 
