@@ -1,8 +1,8 @@
 # bstack
 
-My curated set of agent skills for programming and everything else I do with agents: they give an agent better judgment without a workflow you have to follow.
+`bstack` is my curated set of agent skills for programming and everything else I do with agents. The skills give an agent better judgment without a workflow you have to follow.
 
-Each skill holds only what a capable model still gets wrong by itself. They push for simple solutions and let the agent go ahead with anything it can undo. A task counts as finished only once the result is shown to work.
+Each skill covers only what a capable model still gets wrong on its own. The skills keep solutions simple and let the agent go ahead with anything that can be undone. Only verified results count as finished work.
 
 ## Install
 The skills work in Claude Code, Codex, OpenCode, Antigravity and other tools that read the [Agent Skills](https://agentskills.io) format. Each one also works alone, so take only what you want.
@@ -14,7 +14,7 @@ Clone the repo somewhere permanent, open your agent in it and say:
 
 Not sure yet what you need? Ask first:
 
-> Read the README and the skills. Ask me what I work on, then tell me which skills would help me and why.
+> Read the README and the skills. Ask me how I work, then recommend the skills that fit my workflow and say why.
 
 The agent checks what you already have, recommends a selection and links it once you approve the plan. `git pull` then updates the skills everywhere.
 
@@ -37,9 +37,11 @@ New-Item -ItemType Junction -Path "$HOME\.agents\skills" -Target "$PWD\skills"
 New-Item -ItemType Junction -Path "$HOME\.claude\skills\bstack" -Target "$PWD"
 ```
 
-Then add one line to your global instructions, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`. Without it, Sonnet 5.6 often answers right away instead of loading a skill ([measured](evals/RESULTS.md)):
+Then add one line to your global instructions, such as `AGENTS.md` or `CLAUDE.md`. Without it, e.g. Claude Sonnet 5.6 often answers right away instead of loading a skill ([measured](evals/RESULTS.md)):
 
 > Load every skill that fits the task before you respond.
+
+Codex and Antigravity in T3 Code each need one more step before skills load on their own. [SETUP.md](SETUP.md) describes both under "Link and verify".
 
 ### Use them on the web
 Pack the skills into a ZIP plugin from the repo root:
@@ -48,7 +50,7 @@ Pack the skills into a ZIP plugin from the repo root:
 git archive -o bstack.zip HEAD .claude-plugin/plugin.json plugin.json skills
 ```
 
-Upload it in Claude or ChatGPT under Plugins, and again after an update. The line above goes into your personal instructions there.
+Upload it in Claude or ChatGPT under Plugins, and again after an update. The line above goes into your personal instructions there. If you also linked Claude Code, turn the uploaded copy off there so nothing loads twice ([SETUP.md](SETUP.md)).
 
 ## Skills
 

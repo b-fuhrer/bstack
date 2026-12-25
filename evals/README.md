@@ -31,7 +31,7 @@ Each skill has one `load` request, where a person would want it, and one `skip` 
 
 ## Reading a result
 - **Stops early:** A session ends once the expected skill has loaded, or after eight other tool calls. The result covers loading, not whether the skill improves the work.
-- **No result is not a pass:** Sessions that fail, time out or don't show every skill count as errors.
+- **No result is not a pass:** Sessions that fail, time out or don't show every skill count as errors. For `helium`, the linked files are compared instead.
 - **Small samples:** One request per skill and model shows weak spots, not a success rate.
 
 ## Changing a description

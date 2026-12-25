@@ -9,7 +9,7 @@
 
 ## Branches
 - **`current`:** The user's actual state. Every change goes here first.
-- **`main`:** The public version. When the user says `current` is good, squash its new commits, point `main` at the result and push both. CI runs only here.
+- **`main`:** The public version. When the user says `current` is good, squash its new commits, point `main` at the result and push both. CI runs here and on pull requests.
 
 ## Live links
 - **Edits are live:** Every tool reads the main checkout, so unfinished edits go in a worktree. Don't move the checkout or switch it off `current`.
