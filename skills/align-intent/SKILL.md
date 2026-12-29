@@ -1,6 +1,6 @@
 ---
 name: align-intent
-description: Use when it is unclear what the user wants, or to agree on what to build and why. Not for tasks that are cheap to undo.
+description: Use when it is unclear what the user wants, to find or choose an idea, or to agree on what to build and why. Not for tasks that are cheap to undo.
 ---
 
 Align on what to produce and why (leaving how to build it to implementation or approach design) by proposing concrete choices instead of open-ended questions.
@@ -39,4 +39,4 @@ Align on what to produce and why (leaving how to build it to implementation or a
 ## References
 | Reference | Read when |
 |---|---|
-| `references/ideation.md` | Rough or open-ended ideas to explore before narrowing to proposals |
+| `references/ideation.md` | Exploring rough ideas, or finding or choosing a project, topic or product. Read it before you research or score the ideas |
